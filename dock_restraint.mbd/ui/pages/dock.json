@@ -1,0 +1,38 @@
+{
+  "type": "page",
+  "title": "Dock 7",
+  "version": "1.0.0",
+  "state": { "initial": { "d": { "status": "waiting for the controller", "hooked": false, "light": "", "log": [], "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "coldstore://dock-7", "binding": "d" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "PORTSIDE COLD STORE · LOADING DOCK 7",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "text", "text": "{{d.status}}",
+          "style": { "fontSize": 28, "fontWeight": "bold", "color": "{{d.hooked ? theme.color.primary : theme.color.error}}" } },
+        { "type": "text", "text": "{{d.light}}", "style": { "fontSize": 18, "color": "#475569" } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Engage restraint",
+            "onTap": { "type": "tool", "tool": "dock.hook", "params": {} } },
+          { "type": "button", "label": "Open door",
+            "onTap": { "type": "tool", "tool": "dock.open", "params": {} } },
+          { "type": "button", "label": "Close door",
+            "onTap": { "type": "tool", "tool": "dock.close", "params": {} } },
+          { "type": "button", "label": "Release restraint",
+            "onTap": { "type": "tool", "tool": "dock.release", "params": {} } },
+          { "type": "button", "label": "Stand-in: driver pulls away",
+            "onTap": { "type": "tool", "tool": "dock.pull", "params": {} } }
+        ] },
+        { "type": "box", "width": 620,
+          "child": { "type": "list", "items": "{{d.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#475569" } } } },
+        { "type": "text", "text": "The controller opens the door only with the trailer restrained, and keeps it restrained while open",
+          "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{d.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}

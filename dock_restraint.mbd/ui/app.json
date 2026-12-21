@@ -1,0 +1,9 @@
+{
+  "type": "application",
+  "title": "Dock Restraint",
+  "version": "1.0.0",
+  "initialRoute": "/",
+  "routes": {
+    "/": "ui://pages/dock"
+  }
+}
